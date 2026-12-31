@@ -1,13 +1,13 @@
 # Flux commun BrickTrack — activation GitHub
 
-Le code est prêt. L’activation publique exige un dépôt dédié `Micke955/bricktrack-prices`, un secret GitHub et la confirmation du droit de rediffuser les données de prix. Aucun secret ni fichier réel de prix n’est inclus dans ce dossier ou dans l’APK partageable.
+Le code est prêt. L’activation publique exige un dépôt dédié `Micke955/bricktrack-prices`, un secret GitHub et l’activation explicite du flux public. Aucun secret ni fichier réel de prix n’est inclus dans ce dossier ou dans l’APK partageable.
 
 ## Déployer
 
 1. Créer le dépôt public `bricktrack-prices` sur le compte `Micke955`.
 2. Copier `.github/workflows/daily-quotes.yml`, `feed/publish.py`, `feed/index.html` et `www/data/catalog.json` dans le dépôt. Le catalogue peut ne contenir que les champs `s` : le script n’utilise aucun nom, photo ou achat.
 3. Dans Settings → Secrets and variables → Actions, ajouter `BRICKOWL_API_KEY` avec une clé autorisée à lire les prix groupés et les correspondances. Ne jamais coller sa valeur dans le code ou les messages.
-4. Confirmer auprès de BrickOwl les droits de publication du fichier de cotes. La documentation permet l’affichage de prix dans un outil et impose attribution/liens, quotas et User-Agent ; elle ne précise pas explicitement les conditions de republication d’une base de prix complète. Quand les droits sont confirmés, ajouter la variable Actions `BRICKOWL_DISTRIBUTION_APPROVED` avec la valeur `true`. Ce contrôle est explicite et ne s’active pas à la simple présence de la clé.
+4. Ajouter la variable Actions `PUBLIC_FEED_ENABLED` avec la valeur `true` pour activer le fichier public demandé par le propriétaire. Respecter les conditions BrickOwl : attribution avec lien, User-Agent propre à l’outil et quotas. Leur documentation prévoit l’affichage de prix et l’usage des prix groupés pour la valorisation de collections. Ce paramètre est un interrupteur technique ; il ne prétend pas constituer un accord particulier délivré par BrickOwl.
 5. Dans Settings → Pages, choisir GitHub Actions comme source. Autoriser les déploiements de la branche principale dans l’environnement `github-pages` si demandé.
 6. Lancer Actions → Daily BrickTrack quotes → Run workflow.
 7. Vérifier la première exécution puis l’URL `https://micke955.github.io/bricktrack-prices/quotes.json`.
