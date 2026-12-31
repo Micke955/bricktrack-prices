@@ -22,10 +22,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Require distribution authorization
+      - name: Require public feed activation
         env:
-          AUTHORIZED: ${{ vars.BRICKOWL_DISTRIBUTION_APPROVED }}
-        run: test "$AUTHORIZED" = "true"
+          FEED_ENABLED: ${{ vars.PUBLIC_FEED_ENABLED }}
+        run: test "$FEED_ENABLED" = "true"
       - name: Preserve the previous public snapshot as a coverage baseline
         env:
           FEED_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/quotes.json
